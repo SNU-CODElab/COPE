@@ -1,0 +1,13 @@
+# Tested environment: nvcr.io/nvidia/pytorch:25.04-py3
+# CUDA 12.9, torch 2.7.0a0 (nv25.04 build), 8× H100 (or A100/A5000)
+#
+# torch ships with the NVIDIA container — do NOT pip install torch separately.
+# Install these on top:
+#
+#   pip install transformers==4.53.3
+#   pip install flash-attn==2.7.3 --no-build-isolation
+
+torch==2.7.0a0+79aa17489c.nv25.04
+transformers==4.53.3
+flash-attn==2.7.3
+accelerate==1.13.0

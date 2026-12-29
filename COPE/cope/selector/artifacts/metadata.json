@@ -1,0 +1,62 @@
+{
+  "build_date": "2026-07-19",
+  "sklearn_version": "1.6.1",
+  "latency_model": "HistGradientBoostingRegressor(max_iter=300, lr=0.06, min_samples_leaf=10)",
+  "latency_features": [
+    "chunk_bytes_per_send",
+    "comm_bytes_saved_per_rank",
+    "comm_to_compute_ratio",
+    "compressed_kv_bytes",
+    "cp",
+    "cp_x_alltoall",
+    "cr",
+    "critical_path_attn_time_s",
+    "depth_compounded_loss",
+    "dropped_tokens",
+    "full_kv_bytes",
+    "is_evict",
+    "is_merge",
+    "kv_arithmetic_intensity",
+    "n_kv_heads",
+    "retained_tokens",
+    "t_compute_attn_s",
+    "tokens_dropped_per_rank",
+    "tokens_retained_per_rank"
+  ],
+  "latency_target": "speedup_pct (% faster than FullKV)",
+  "per_hardware": true,
+  "hardware": [
+    "A5000",
+    "H100"
+  ],
+  "hw_stats": {
+    "A5000": {
+      "n_rows": 431,
+      "n_configs": 48
+    },
+    "H100": {
+      "n_rows": 540,
+      "n_configs": 60
+    }
+  },
+  "trained_seq_min": 4096,
+  "trained_seq_max": 65536,
+  "accuracy_penalty": "fixed per-(model,method) mean break_rate over RULER+LongBench (seq<=65k)",
+  "methods": [
+    "Quant-cp",
+    "Evict-cp-0.3",
+    "Evict-cp-0.5",
+    "Merge-cp-0.3",
+    "Merge-cp-0.5",
+    "Evict-cp+Q-0.3",
+    "Evict-cp+Q-0.5",
+    "Merge-cp+Q-0.3",
+    "Merge-cp+Q-0.5",
+    "FullKV"
+  ],
+  "models": [
+    "Llama-3.1-8B-Instruct",
+    "Qwen2.5-7B-Instruct"
+  ],
+  "notes": "Use the penalty to rank methods within a model. Calibrate absolute break rates on the target workload."
+}
